@@ -113,6 +113,7 @@ export default function Home() {
         .fromTo('.hero-media', { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.8 })
         .from('.hero-kicker', { y: 18, opacity: 0, duration: 0.7 }, '-=1.05')
         .from('.hero-line > span', { yPercent: 115, duration: 1.05, stagger: 0.16 }, '-=.62')
+        .from('.hero-promise', { y: 20, opacity: 0, duration: 0.7 }, '-=.58')
         .from('.hero-copy', { y: 24, opacity: 0, duration: 0.75 }, '-=.56')
         .from('.hero-actions', { y: 20, opacity: 0, duration: 0.7 }, '-=.48')
         .from('.hero-facts > div', { y: 18, opacity: 0, duration: 0.6, stagger: 0.09 }, '-=.38')
@@ -203,7 +204,7 @@ export default function Home() {
           <nav className="desktop-nav" aria-label="Navegação principal">
             {navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
-          <PrimaryButton>Solicitar orçamento</PrimaryButton>
+          <PrimaryButton>Orçamento do rodízio</PrimaryButton>
           <button className="menu-toggle" onClick={() => setMenuOpen(true)} aria-label="Abrir menu"><Menu /></button>
         </div>
       </header>
@@ -222,14 +223,15 @@ export default function Home() {
           <div className="hero-overlay" />
           <div className="hero-content shell">
             <div className="hero-copyblock">
-              <Eyebrow><span className="hero-kicker">RODÍZIO DE PIZZA NO SEU EVENTO</span></Eyebrow>
+              <Eyebrow><span className="hero-kicker">PIZZA SOCIAL • SERVIÇO COMPLETO</span></Eyebrow>
               <h1>
-                <span className="hero-line"><span>A gente cuida de tudo.</span></span>
-                <span className="hero-line"><span>Você <em>só aproveita.</em></span></span>
+                <span className="hero-line"><span>Rodízio de pizza</span></span>
+                <span className="hero-line"><span>no seu <em>evento.</em></span></span>
               </h1>
+              <p className="hero-promise">A gente cuida de tudo. <strong>Você só aproveita.</strong></p>
               <p className="hero-copy">Três horas de rodízio com pizzas doces e salgadas saindo quentinhas na hora. Levamos forno, pizzaiolo, equipe e toda a estrutura para você aproveitar seus convidados.</p>
               <div className="hero-actions">
-                <PrimaryButton>Quero meu orçamento</PrimaryButton>
+                <PrimaryButton>Quero o rodízio no meu evento</PrimaryButton>
                 <a className="secondary-button" href="#servicos"><span><Play /></span>Como funciona</a>
               </div>
               <div className="hero-facts">
