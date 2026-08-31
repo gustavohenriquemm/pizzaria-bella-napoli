@@ -6,20 +6,21 @@ const manrope = Manrope({ variable: '--font-manrope', subsets: ['latin'] });
 const cormorant = Cormorant_Garamond({ variable: '--font-cormorant', subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://bellapizzaeventos.com.br'),
-  title: 'Bella Pizza Eventos | Pizza artesanal para momentos inesquecíveis',
-  description: 'Experiência de pizza artesanal com forno a lenha para casamentos, aniversários e eventos corporativos.',
+  metadataBase: new URL('https://bella-pizza-eventos.sassy-goat-9222.chatgpt.site'),
+  title: 'Pizza Social | Rodízio de pizza no seu evento',
+  description: 'Rodízio de pizza artesanal no seu evento com forno, pizzaiolo, equipe e três horas de serviço completo.',
+  icons: { icon: '/pizza-social-logo.png' },
   openGraph: {
-    title: 'Bella Pizza Eventos | Levamos o forno. Criamos momentos.',
-    description: 'Pizza artesanal com forno a lenha e serviço completo para eventos inesquecíveis.',
+    title: 'Pizza Social | A gente cuida de tudo. Você só aproveita.',
+    description: 'Rodízio artesanal com pizzas doces e salgadas assadas na hora no seu evento.',
     locale: 'pt_BR',
     type: 'website',
     images: [{ url: '/hero-pizza.png', width: 1536, height: 1024, alt: 'Pizza artesanal saindo do forno a lenha' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bella Pizza Eventos',
-    description: 'Levamos o forno. Criamos momentos.',
+    title: 'Pizza Social',
+    description: 'Rodízio de pizza no seu evento. Boa companhia. Zero preocupação.',
     images: ['/hero-pizza.png'],
   },
 };
