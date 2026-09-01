@@ -6,6 +6,13 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
@@ -87,6 +94,15 @@ function PrimaryButton({ children, href = '#contato', light = false }: { childre
   return <a className={`primary-button ${light ? 'primary-button-light' : ''}`} href={href}>{children}<ArrowUpRight size={16} /></a>;
 }
 
+function MobileCarouselControls() {
+  return (
+    <div className="mobile-carousel-controls">
+      <span>Deslize para ver</span>
+      <div><CarouselPrevious className="carousel-control" /><CarouselNext className="carousel-control" /></div>
+    </div>
+  );
+}
+
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
   const menuOverlay = useRef<HTMLDivElement>(null);
@@ -117,7 +133,6 @@ export default function Home() {
         .from('.hero-copy', { y: 24, opacity: 0, duration: 0.75 }, '-=.56')
         .from('.hero-actions', { y: 20, opacity: 0, duration: 0.7 }, '-=.48')
         .from('.hero-facts > div', { y: 18, opacity: 0, duration: 0.6, stagger: 0.09 }, '-=.38')
-        .from('.hero-seal', { x: 55, scale: 0.82, opacity: 0, duration: 0.9 }, '-=.64')
         .from('.scroll-cue', { opacity: 0, y: -8, duration: 0.55 }, '-=.3');
 
       gsap.to('.hero-content', { y: -80, opacity: 0.18, ease: 'none', scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true } });
@@ -241,7 +256,6 @@ export default function Home() {
                 <div><UtensilsCrossed /><span>tudo incluído</span></div>
               </div>
             </div>
-            <div className="hero-seal"><Flame /><strong>RODÍZIO<br />3 HORAS</strong><span>PIZZA À VONTADE</span></div>
           </div>
           <a className="scroll-cue" href="#sobre">SCROLL<ArrowDown /></a>
         </section>
@@ -290,17 +304,22 @@ export default function Home() {
               <h2 data-reveal>Seu evento servido<br />do começo <em>ao fim.</em></h2>
               <p data-reveal>Levamos a estrutura, preparamos as pizzas no local e cuidamos do serviço para você aproveitar seus convidados.</p>
             </div>
-            <div className="service-grid" data-stagger>
-              {services.map((service, index) => {
-                const Icon = service.icon;
-                return (
-                  <article className="service-card" key={service.title}>
-                    <div className="service-image" style={{ backgroundImage: `url(${service.image})`, backgroundPosition: service.position }}><span>0{index + 1}</span></div>
-                    <div className="service-info"><Icon /><h3>{service.title}</h3><p>{service.description}</p><a href="#contato" aria-label={`Solicitar orçamento para ${service.title}`}><ArrowUpRight /></a></div>
-                  </article>
-                );
-              })}
-            </div>
+            <Carousel opts={{ align: 'start' }} className="content-carousel service-carousel">
+              <CarouselContent className="service-grid" data-stagger>
+                {services.map((service, index) => {
+                  const Icon = service.icon;
+                  return (
+                    <CarouselItem className="service-slide" key={service.title}>
+                      <article className="service-card">
+                        <div className="service-image" style={{ backgroundImage: `url(${service.image})`, backgroundPosition: service.position }}><span>0{index + 1}</span></div>
+                        <div className="service-info"><Icon /><h3>{service.title}</h3><p>{service.description}</p><a href="#contato" aria-label={`Solicitar orçamento para ${service.title}`}><ArrowUpRight /></a></div>
+                      </article>
+                    </CarouselItem>
+                  );
+                })}
+              </CarouselContent>
+              <MobileCarouselControls />
+            </Carousel>
             <div className="center-action" data-reveal><PrimaryButton>Consultar minha data</PrimaryButton></div>
           </div>
         </section>
@@ -327,14 +346,31 @@ export default function Home() {
               <p data-reveal>Dez sabores salgados e cinco doces para agradar a família inteira. As pizzas circulam quentinhas durante as três horas de evento.</p>
               <div className="menu-photo" data-reveal><span><Wheat />Massa de longa fermentação</span></div>
             </aside>
-            <div className="pizza-list" data-stagger>
-              {pizzas.map((pizza, index) => (
-                <article key={pizza.name}>
-                  <div className="pizza-number">{String(index + 1).padStart(2, '0')}</div>
-                  <div><div className="pizza-title"><h3>{pizza.name}</h3><span>{pizza.tag}</span></div><p>{pizza.ingredients}</p></div>
-                  <Flame />
-                </article>
-              ))}
+            <div className="menu-items">
+              <div className="pizza-list desktop-pizza-list" data-stagger>
+                {pizzas.map((pizza, index) => (
+                  <article key={pizza.name}>
+                    <div className="pizza-number">{String(index + 1).padStart(2, '0')}</div>
+                    <div><div className="pizza-title"><h3>{pizza.name}</h3><span>{pizza.tag}</span></div><p>{pizza.ingredients}</p></div>
+                    <Flame />
+                  </article>
+                ))}
+              </div>
+              <Carousel opts={{ align: 'start' }} className="content-carousel pizza-carousel">
+                <CarouselContent className="pizza-carousel-track">
+                  {pizzas.map((pizza, index) => (
+                    <CarouselItem className="pizza-slide" key={pizza.name}>
+                      <article className="pizza-card-mobile">
+                        <div className="pizza-number">{String(index + 1).padStart(2, '0')}</div>
+                        <div className="pizza-title"><h3>{pizza.name}</h3><span>{pizza.tag}</span></div>
+                        <p>{pizza.ingredients}</p>
+                        <Flame />
+                      </article>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <MobileCarouselControls />
+              </Carousel>
               <div className="menu-footnote"><CircleCheck /><p>O sabor especial pode variar conforme a seleção comercial enviada para o evento.</p><a href="#contato">Consultar cardápio <ArrowUpRight /></a></div>
             </div>
           </div>
@@ -346,12 +382,15 @@ export default function Home() {
               <Eyebrow>COMO FUNCIONA</Eyebrow>
               <h2 data-reveal>Um formato simples<br />de <em>contratar.</em></h2>
             </div>
-            <div className="journey-grid" data-stagger>
-              <article><span>01</span><MessageCircle /><h3>Informe a sua data</h3><p>Conte o local e a quantidade estimada de convidados.</p></article>
-              <article><span>02</span><Flame /><h3>Montagem própria</h3><p>Chegamos com antecedência e montamos a estrutura completa de fornos.</p></article>
-              <article><span>03</span><ChefHat /><h3>Rodízio à vontade</h3><p>Três horas de serviço com pizzas doces e salgadas saindo na hora.</p></article>
-              <article><span>04</span><Star /><h3>Você só aproveita</h3><p>Nossa equipe cuida do serviço do começo ao fim.</p></article>
-            </div>
+            <Carousel opts={{ align: 'start' }} className="content-carousel journey-carousel">
+              <CarouselContent className="journey-grid" data-stagger>
+                <CarouselItem className="journey-slide"><article><span>01</span><MessageCircle /><h3>Informe a sua data</h3><p>Conte o local e a quantidade estimada de convidados.</p></article></CarouselItem>
+                <CarouselItem className="journey-slide"><article><span>02</span><Flame /><h3>Montagem própria</h3><p>Chegamos com antecedência e montamos a estrutura completa de fornos.</p></article></CarouselItem>
+                <CarouselItem className="journey-slide"><article><span>03</span><ChefHat /><h3>Rodízio à vontade</h3><p>Três horas de serviço com pizzas doces e salgadas saindo na hora.</p></article></CarouselItem>
+                <CarouselItem className="journey-slide"><article><span>04</span><Star /><h3>Você só aproveita</h3><p>Nossa equipe cuida do serviço do começo ao fim.</p></article></CarouselItem>
+              </CarouselContent>
+              <MobileCarouselControls />
+            </Carousel>
           </div>
         </section>
 
